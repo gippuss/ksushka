@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -40 320 218">
+ <style>
+  .him {transform-origin:98px 147px;animation:lean 5s infinite ease-in-out}
+  .her {transform-origin:224px 142px;animation:tilt 5s infinite ease-in-out}
+  .blush {animation:glow 5s infinite}
+  .love {transform-origin:170px 48px;animation:love 5s infinite ease-out}
+  .eyes {animation:blink 5s infinite}
+  .smile {animation:smile 5s infinite}
+  @keyframes lean {0%,12%,75%,100%{transform:none} 35%,52%{transform:translate(31px,-2px) rotate(9deg)}}
+  @keyframes tilt {0%,22%,85%,100%{transform:none} 38%,62%{transform:rotate(-5deg)}}
+  @keyframes glow {0%,24%,86%,100%{opacity:.25} 42%,66%{opacity:1}}
+  @keyframes love {0%,31%{opacity:0;transform:scale(.3) translateY(14px)} 43%{opacity:1;transform:scale(1.05) translateY(-4px)} 62%{opacity:1;transform:translateY(-13px)} 82%,100%{opacity:0;transform:translateY(-24px)}}
+  @keyframes blink {0%,24%,75%,100%{opacity:1} 27%,72%{opacity:0}}
+  @keyframes smile {0%,24%,75%,100%{opacity:0} 27%,72%{opacity:1}}
+  @media(prefers-reduced-motion:reduce){*{animation-play-state:paused!important;animation-delay:-2.3s!important}}
+ </style>
+ <defs>
+  <path id="heart" d="M0 9C-24 -6 -7 -18 0 -7C7 -18 24 -6 0 9"/>
+  <pattern id="stripes" width="12" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
+   <rect width="12" height="13" fill="#ffccd1"/><rect width="12" height="6" fill="#733443"/>
+  </pattern>
+  <clipPath id="crop"><rect width="320" height="175" rx="60"/></clipPath>
+ </defs>
+ <g clip-path="url(#crop)" stroke="#542f30" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#744635" d="M167 161Q166 137 171 78C175 9 271 9 279 80L288 163Z"/>
+  <path fill="#ddd8d4" d="M28 181Q33 115 94 118Q148 111 166 181Z"/>
+  <path fill="#f3efeb" d="M103 153Q32 125 55 110L96 121L133 112Q153 127 103 153Z"/>
+  <path fill="none" stroke="#998881" d="M92 154L91 170M110 154L113 170"/>
+  <path fill="url(#stripes)" d="M155 181Q167 127 220 125Q274 122 292 181Z"/>
+  <path fill="#ffcfb1" d="M201 128Q219 162 242 128Z"/>
+  <g class="her">
+   <path fill="#ffe0c8" d="M174 87Q174 36 221 36Q273 36 273 87Q290 78 284 99Q282 108 270 106Q262 136 221 136Q171 136 174 87Z"/>
+   <path fill="#875540" d="M170 82C165 12 280 3 278 89Q257 83 248 57L249 73L220 71L214 56L214 72L185 73L188 63Z"/>
+   <path fill="none" stroke="#b57e5f" d="M201 45Q210 37 223 37M231 43L238 59"/>
+   <g class="blush" fill="#ff8d97" stroke="none"><ellipse cx="187" cy="106" rx="12" ry="7"/><ellipse cx="253" cy="106" rx="12" ry="7"/></g>
+   <g class="eyes" fill="#442729" stroke="none"><ellipse cx="200" cy="91" rx="4" ry="6"/><ellipse cx="241" cy="91" rx="4" ry="6"/></g>
+   <path class="smile" fill="none" d="M193 93Q200 84 207 93M234 93Q241 84 248 93"/>
+   <path fill="none" d="M182 83Q197 77 216 83Q218 104 200 104Q183 104 182 83ZM225 83Q242 77 260 83Q259 104 241 104Q224 104 225 83ZM216 86Q220 83 225 86M260 86L272 81M211 113Q220 123 230 112"/>
+  </g>
+  <g class="him">
+   <path fill="#ffd1ad" d="M44 80Q42 22 98 27Q143 29 138 77L144 83Q145 87 138 88L136 99Q131 133 92 131Q52 127 50 101Q30 100 35 83Q36 77 44 80Z"/>
+   <path fill="#453031" d="M45 79Q25 51 46 36L36 34Q48 20 68 21Q59 18 59 12Q84 16 101 10Q116 5 124 18Q145 15 145 38Q144 48 137 54Q126 53 119 42Q101 54 74 47Q57 54 59 84Q66 108 102 104Q110 91 130 91L135 96Q114 95 118 105Q131 115 136 100Q135 138 91 135Q51 132 50 96Z"/>
+   <path fill="none" stroke="#795047" d="M60 35Q69 29 86 30M94 26L107 21"/>
+   <path stroke-width="5" d="M84 67Q91 62 100 65M120 63L129 65"/>
+   <g class="eyes" fill="#422528" stroke="none"><ellipse cx="96" cy="79" rx="4" ry="6"/><ellipse cx="126" cy="78" rx="4" ry="6"/></g>
+   <path class="smile" fill="none" d="M88 78Q95 85 102 78M120 77Q126 83 131 77"/>
+   <ellipse fill="#fa9a90" stroke="none" cx="82" cy="91" rx="11" ry="6"/>
+   <path class="eyes" d="M121 101Q128 105 132 99" fill="none"/>
+   <path class="smile" fill="#ff998c" d="M132 92Q145 90 140 96Q146 102 133 101"/>
+  </g>
+ </g>
+ <g class="love" fill="#f35d85">
+  <use href="#heart" transform="translate(173 3) rotate(-12)"/>
+  <use href="#heart" transform="translate(194 -7) rotate(15) scale(.57)" fill="#ff99b4"/>
+  <use href="#heart" transform="translate(152 -11) rotate(-25) scale(.4)"/>
+ </g>
+</svg>

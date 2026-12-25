@@ -8,13 +8,14 @@ const files = new Map([
   ['/style.css', ['text/css', 'public/style.css']],
   ['/app.js', ['text/javascript', 'public/app.js']],
   ['/bunny.svg', ['image/svg+xml', 'public/bunny.svg']],
+  ['/kiss.svg', ['image/svg+xml', 'public/kiss.svg']],
   ['/marck.woff2', ['font/woff2', 'public/marck.woff2']],
   ['/marck-license.txt', ['text/plain', 'public/marck-license.txt']],
   ['/letter', ['text/html', 'letter.html']],
-  ['/photo.jpg', ['image/jpeg', 'test.JPG']],
+  ['/photos/cover.webp', ['image/webp', 'webphotos/cover.webp']],
   ...Array.from({length:17}, (_, i) => {
-    const path = 'photos/' + (i + 1) + '.jpg'
-    return ['/' + path, ['image/jpeg', path]]
+    const path = (i + 1) + '.webp'
+    return ['/photos/' + path, ['image/webp', 'webphotos/' + path]]
   })
 ].map(([url, [type, path]]) => [url, [type, readFileSync(path)]]))
 
@@ -42,7 +43,7 @@ createServer(async (req, res) => {
     return res.writeHead(204).end()
   }
   if (req.method !== 'GET' || !files.has(req.url)) return fail(404)
-  if ((['/letter','/photo.jpg'].includes(req.url) || req.url.startsWith('/photos/')) && !req.headers.cookie?.split('; ').includes(session)) {
+  if ((req.url === '/letter' || req.url.startsWith('/photos/')) && !req.headers.cookie?.split('; ').includes(session)) {
     return res.writeHead(302, {Location: '/'}).end()
   }
   const [type, data] = files.get(req.url)

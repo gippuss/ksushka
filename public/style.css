@@ -46,7 +46,7 @@ input[type=password] + button .slash { display:none }
 .letter { width:min(620px,100%); padding:24px }
 .letter img { width:100%; height:auto; border-radius:18px; display:block }
 .letter h1 { text-align:left; font:bold 32px/1.2 Georgia,serif; margin-top:24px; font-size:clamp(22px,5vw,32px); letter-spacing:-1px }
-.letter p { margin:16px 0; font-size:18px; line-height:1.6 }
+.letter p { margin:16px 0; font-size:20px; line-height:1.6; text-align:justify; hyphens:auto }
 @media(max-width:400px) { .login h1::before,.login h1::after { margin-inline:7px } }
 .letter a { display:flex; justify-content:center; align-items:center; margin-top:28px; height:60px; font-size:20px; text-decoration:none }
 .album { width:min(740px,100%); padding:22px clamp(20px,4vw,36px) 28px }
@@ -56,7 +56,7 @@ figure { margin:0 }
 .photos { display:flex; justify-content:center; gap:10px; align-items:center }
 .photos img { display:block; max-width:100%; max-height:54svh; border-radius:16px }
 .photos:has(img + img) img { max-width:calc(50% - 5px) }
-figcaption { margin:20px auto; max-width:52ch; font-size:clamp(16px,2.4vw,20px); line-height:1.4; text-align-last:center }
+figcaption { margin:20px auto; max-width:52ch; font-size:clamp(18px,2.4vw + 2px,22px); line-height:1.4; text-align:justify; text-align-last:center; hyphens:auto }
 nav { display:flex; align-items:center; justify-content:space-between; color:#995168; font-size:14px }
 nav a { padding:13px 0; width:35%; background:#ffe5ec; border-radius:14px }
 nav #next { background:#c7456b; color:white }
@@ -64,8 +64,10 @@ nav a:hover { filter:brightness(.96) }
 @media(max-width:540px) {
   .photos:has(img + img) { flex-direction:column }
   .photos:has(img + img) img { max-width:100%; max-height:27svh }
-  .letter p { font-size:16px }
+  .letter p { font-size:18px }
 }
-figcaption p { margin:0 }
+figcaption p { margin:0 auto; max-width:100% }
 figcaption strong { text-align:center; display:block; margin-top:16px; color:#b63860 }
-.letter p,figcaption p { font-family:Georgia,serif; text-align:justify; hyphens:auto }
+.letter p,figcaption p { font-family:Georgia,serif }
+.kiss { display:block; width:min(240px,38svh,85%); height:auto; margin:10px auto 0 }
+.album:has(.kiss) .photos img { max-height:31svh }

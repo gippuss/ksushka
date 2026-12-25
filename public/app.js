@@ -77,6 +77,17 @@ if (album) {
   const prev = album.querySelector('#prev')
   const next = album.querySelector('#next')
   const photos = album.querySelector('.photos')
+  const caption = album.querySelector('figcaption')
+  const frames = Array.from(slides, (slide, index) =>
+    slide.dataset.photos.split(' ').map(id => {
+      const photo = new Image()
+      photo.alt = 'Фотография ' + id
+      photo.fetchPriority = index === 0 ? 'high' : 'low'
+      photo.src = '/photos/' + id + '.webp'
+      return photo
+    })
+  )
+
   function renderSlide() {
     const number = Number(location.hash.slice(1))
     const slide = slides[number - 1]
@@ -85,13 +96,12 @@ if (album) {
     window.scrollTo(0, 0)
     if (!slide) return
 
-    photos.replaceChildren(...slide.dataset.photos.split(' ').map(id => {
-      const photo = new Image()
-      photo.alt = 'Фотография ' + id
-      photo.src = '/photos/' + id + '.jpg'
-      return photo
-    }))
-    album.querySelector('figcaption').replaceChildren(slide.cloneNode(true))
+    const current = frames[number - 1]
+    for (const photo of current) {
+      if (photo.complete && !photo.naturalWidth) photo.src = photo.src
+    }
+    photos.replaceChildren(...current)
+    caption.replaceChildren(slide.cloneNode(true))
     album.querySelector('#counter').textContent = number + ' из ' + slides.length
     prev.href = number === 1 ? '#' : '#' + (number - 1)
     next.href = number === slides.length ? '#' : '#' + (number + 1)
