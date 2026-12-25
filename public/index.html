@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Для Ксюшки ♡</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/bunny.svg">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main class="login">
+    <img class="bunny" src="/bunny.svg" alt="">
+    <span>Пользователь</span><h1>Ксюшка</h1>
+    <form method="post">
+      <label for="password">Введите пароль</label>
+      <div class="field">
+        <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>
+        <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+        <button type="button" id="eye" aria-label="Показать пароль">
+          <svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/><path class="slash" d="M3 3L21 21"/></svg>
+        </button>
+      </div>
+      <div role="alert"></div>
+      <button class="enter">Войти <svg viewBox="0 0 24 24"><path d="M12 21C-9 7 7 -2 12 7C17 -2 33 7 12 21Z"/></svg></button>
+      <button id="forgot" type="button" aria-expanded="false" aria-controls="hint">Не помню пароль</button>
+      <div id="hint" hidden>Должно быть, это какая-то важная дата.</div>
+    </form>
+  </main>
+</body>
+</html>

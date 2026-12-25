@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 184">
+ <defs>
+  <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ffacbe"/><stop offset="1" stop-color="#fa658a"/></linearGradient>
+  <path id="heart" d="M0 4C-10 -10 -23 5 0 18C23 5 10 -10 0 4"/>
+ </defs>
+ <g fill="url(#pink)">
+  <use href="#heart" transform="translate(30 66) rotate(-17)"/>
+  <use href="#heart" transform="translate(193 26) rotate(17) scale(.8)"/>
+  <use href="#heart" transform="translate(211 84) rotate(16) scale(.54)"/>
+ </g>
+ <path fill="#ffc16b" d="M54 31q1 10 8 11-7 1-8 11-1-10-8-11 7-1 8-11M191 62q1 8 7 9-6 1-7 9-1-8-7-9 6-1 7-9"/>
+ <g fill="#fffdf8" stroke="#734339" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M81 70C34 -9 94 -25 105 53Q121 51 135 54C148 -24 207 2 159 71C202 131 154 146 119 146C67 146 34 119 81 70Z"/>
+  <path stroke="none" fill="#ffc3cc" d="M86 61C55 2 88 8 96 55ZM143 57C157 8 186 11 153 63Z"/>
+  <g fill="#ffb5bc" stroke="none"><ellipse cx="79" cy="112" rx="13" ry="8"/><ellipse cx="161" cy="112" rx="13" ry="8"/></g>
+  <g fill="#4e302b" stroke="none"><ellipse cx="93" cy="100" rx="5" ry="6"/><ellipse cx="147" cy="100" rx="5" ry="6"/><path d="M116 102Q120 99 124 102Q120 111 116 102"/></g>
+  <path fill="none" stroke-width="2.7" d="M112 108Q115 114 120 106Q125 114 128 108"/>
+  <path fill="url(#pink)" stroke="#b84260" d="M120 133C93 100 59 141 120 181C181 141 147 100 120 133Z"/>
+  <path stroke="#ffdae2" stroke-width="5" d="M98 132q3-3 7-2"/>
+  <path d="M87 139C70 122 56 149 76 156C90 161 97 148 87 139ZM153 139C170 122 184 149 164 156C150 161 143 148 153 139Z"/>
+ </g>
+</svg>
