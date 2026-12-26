@@ -88,6 +88,23 @@ if (album) {
     })
   )
 
+  function alignCaption() {
+    if (album.hidden) return
+    const paragraph = caption.firstElementChild
+    paragraph.classList.remove('balanced')
+    const text = paragraph.firstChild
+    const maxGap = parseFloat(getComputedStyle(paragraph).fontSize) / 2
+    const range = document.createRange()
+    for (const {index} of text.data.matchAll(/ /g)) {
+      range.setStart(text, index)
+      range.setEnd(text, index + 1)
+      if (range.getBoundingClientRect().width > maxGap) {
+        paragraph.classList.add('balanced')
+        return
+      }
+    }
+  }
+
   function renderSlide() {
     const number = Number(location.hash.slice(1))
     const slide = slides[number - 1]
@@ -102,12 +119,14 @@ if (album) {
     }
     photos.replaceChildren(...current)
     caption.replaceChildren(slide.cloneNode(true))
+    alignCaption()
     album.querySelector('#counter').textContent = number + ' из ' + slides.length
     prev.href = number === 1 ? '#' : '#' + (number - 1)
     next.href = number === slides.length ? '#' : '#' + (number + 1)
     next.textContent = number === slides.length ? 'К письму' : 'Далее →'
   }
   window.addEventListener('hashchange', renderSlide)
+  window.addEventListener('resize', alignCaption)
   window.addEventListener('keydown', event => {
     if (album.hidden || event.altKey || event.metaKey || event.ctrlKey) return
     if (event.key === 'ArrowRight') next.click()
