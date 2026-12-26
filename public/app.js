@@ -1,5 +1,34 @@
 const form = document.querySelector('form')
 if (form) {
+  const puppy = document.querySelector('.jack-russell')
+  const drawing = puppy.querySelector('object')
+  puppy.onclick = () => {
+    const svg = drawing.contentDocument
+    if (!svg?.getElementById('head') || drawing.getAnimations().length) return
+    const timing = {duration:1200, easing:'ease-in-out'}
+    const hearts = svg.getElementById('kisses')
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      hearts.animate({opacity:[0,1,1,0]}, timing)
+      return
+    }
+    drawing.animate({translate:['0 0','0 -22px','0 0','0 -9px','0 0']}, timing)
+    svg.getElementById('head').animate({
+      transform:['rotate(-6deg)','rotate(10deg)','rotate(-12deg)','rotate(4deg)','rotate(-6deg)']
+    }, timing)
+    for (const [ear, angle] of [['left-ear',16], ['right-ear',-16]]) {
+      svg.getElementById(ear).animate({
+        transform:['rotate(0deg)', 'rotate(' + angle + 'deg)', 'rotate(0deg)']
+      }, {duration:300, iterations:4})
+    }
+    hearts.animate({opacity:[0,1,1,0]}, timing)
+    for (const [index, heart] of Array.from(hearts.children).entries()) {
+      const direction = index === 0 ? -1 : 1
+      heart.animate({
+        transform:['translate(' + (-54 * direction) + 'px,22px)', 'translate(' + (25 * direction) + 'px,-90px)']
+      }, timing)
+    }
+  }
+
   const password = document.querySelector('#password')
   const eye = document.querySelector('#eye')
   const forgot = document.querySelector('#forgot')

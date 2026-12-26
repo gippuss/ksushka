@@ -7,7 +7,7 @@ const files = new Map([
   ['/', ['text/html', 'public/index.html']],
   ['/style.css', ['text/css', 'public/style.css']],
   ['/app.js', ['text/javascript', 'public/app.js']],
-  ['/bunny.svg', ['image/svg+xml', 'public/bunny.svg']],
+  ['/jack-russell.svg', ['image/svg+xml', 'public/jack-russell.svg']],
   ['/kiss.svg', ['image/svg+xml', 'public/kiss.svg']],
   ['/marck.woff2', ['font/woff2', 'public/marck.woff2']],
   ['/marck-license.txt', ['text/plain', 'public/marck-license.txt']],
@@ -38,7 +38,7 @@ createServer(async (req, res) => {
     } catch {
       return fail(400)
     }
-    if (password !== '25.05.26') return fail(401)
+    if (!/^25\.0?5\.(?:20)?26$/.test(password)) return fail(401)
     res.setHeader('Set-Cookie', session + '; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600')
     return res.writeHead(204).end()
   }

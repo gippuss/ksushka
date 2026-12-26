@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 184">
+  <defs>
+    <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ffacbe"/><stop offset="1" stop-color="#fa658a"/></linearGradient>
+    <linearGradient id="tan" x2=".2" y2="1"><stop stop-color="#f6b568"/><stop offset="1" stop-color="#d87c39"/></linearGradient>
+    <path id="heart" d="M0 4C-10-10-23 5 0 18C23 5 10-10 0 4"/>
+    <g id="eye">
+      <ellipse rx="8" ry="10" fill="#402529"/>
+      <circle cx="-2.5" cy="-4" r="3" fill="white"/>
+      <circle cx="3" cy="3" r="1.5" fill="#cd946e"/>
+    </g>
+    <g id="paw">
+      <path d="M68 143C69 128 90 126 95 141C103 163 66 166 68 143Z"/>
+      <path d="M77 156L76 150M86 157L85 151" stroke-width="2.2"/>
+    </g>
+  </defs>
+  <g fill="url(#pink)">
+    <use href="#heart" transform="translate(24 79) rotate(-17)"/>
+    <use href="#heart" transform="translate(182 10) rotate(17) scale(.8)"/>
+    <use href="#heart" transform="translate(215 83) rotate(16) scale(.6)"/>
+  </g>
+  <path fill="#ffc16b" d="M54 10q1 10 8 11-7 1-8 11-1-10-8-11 7-1 8-11M193 100q1 8 7 9-6 1-7 9-1-8-7-9 6-1 7-9"/>
+  <g fill="#fffdf8" stroke="#653b32" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M74 144Q78 102 120 103Q162 102 166 144"/>
+    <g id="head" style="transform-origin:120px 78px;transform:rotate(-6deg)">
+      <path d="M61 72Q64 18 120 18Q176 18 179 72C190 108 161 128 120 128S50 108 61 72Z"/>
+      <g fill="url(#tan)" stroke="none">
+        <path d="M63 72Q66 26 111 20C105 37 112 57 103 75Q86 97 62 84Z"/>
+        <path d="M129 20Q173 24 177 72L178 84C151 101 129 84 130 62Q132 35 129 20Z"/>
+      </g>
+      <g id="left-ear" style="transform-origin:85px 28px">
+        <path fill="#b76333" d="M85 28C71 24 39 34 39 47Q39 65 54 83Q59 88 64 72Q69 47 85 28Z"/>
+        <path stroke="#e59951" stroke-width="5" d="M48 48Q50 42 65 39"/>
+      </g>
+      <g id="right-ear" style="transform-origin:155px 28px">
+        <path fill="#b76333" d="M155 28C169 24 201 34 201 47Q201 65 186 83Q181 88 176 72Q171 47 155 28Z"/>
+        <path stroke="#e59951" stroke-width="5" d="M192 48Q190 42 175 39"/>
+      </g>
+      <g stroke="none">
+        <use href="#eye" x="90" y="71"/><use href="#eye" x="150" y="71"/>
+        <ellipse cx="79" cy="92" rx="11" ry="6" fill="#ffb5bc"/>
+        <ellipse cx="161" cy="92" rx="11" ry="6" fill="#ffb5bc"/>
+        <path fill="#402529" d="M108 87C108 79 132 79 132 87Q131 94 120 97Q109 94 108 87Z"/>
+        <ellipse cx="116" cy="85" rx="4" ry="1.6" fill="#fff" opacity=".7"/>
+        <path fill="#a77250" d="M97 96h3v3h-3zm6-4h3v3h-3zm0 8h3v3h-3zm37-4h3v3h-3zm-6-4h3v3h-3zm0 8h3v3h-3z"/>
+      </g>
+      <path d="M83 53Q88 49 94 51M146 51Q152 49 157 53" stroke="#fff1d2" fill="none"/>
+      <path d="M112 103C112 117 128 117 128 103Q124 104 120 100Q116 104 112 103Z" fill="#ff8193" stroke-width="2.6"/>
+      <path d="M108 101Q114 107 120 99V96M120 99Q126 107 132 101" fill="none" stroke-width="3"/>
+    </g>
+    <path fill="url(#pink)" stroke="#b84260" d="M120 142C93 113 59 147 120 181C181 147 147 113 120 142Z"/>
+    <path stroke="#ffdae2" stroke-width="5" d="M98 142q3-3 7-2"/>
+    <g transform="translate(0 7)">
+      <use href="#paw"/><use href="#paw" transform="translate(240 0) scale(-1 1)"/>
+    </g>
+  </g>
+  <g fill="url(#pink)" opacity="0" id="kisses">
+    <use href="#heart" x="48" y="130"/>
+    <use href="#heart" x="192" y="130"/>
+  </g>
+</svg>
